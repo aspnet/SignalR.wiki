@@ -1,5 +1,11 @@
 This is a brief guide to collecting diagnostic information from SignalR, both on the client and the server. When reporting errors, it's very useful if you can use this guide to provide as much information as you can so we can help diagnose the issue.
 
+## Attaching Diagnostics files to GitHub issues
+
+You can attach Diagnostics files to GitHub issues by renaming them so they have a `.txt` extension and then dragging and dropping them on to the issue:
+
+![Dragging log files on to a GitHub issue](https://user-images.githubusercontent.com/7574/39795024-558a5608-5302-11e8-92c8-40c7ee1e3bb0.png)
+
 ## Server-side Logging
 
 On the Server, SignalR integrates with the `ILogger`-based logging provided in the ASP.NET Core framework, see the [documentation](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-2.1&tabs=aspnetcore2x) for a complete guide.
