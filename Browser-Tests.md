@@ -1,5 +1,3 @@
-# Browser Tests
-
 ## Running from the command line
 
 The SignalR Browser Functional Tests can be run from the command-line by launching a headless instance of Google Chrome. If you don't have Google Chrome installed, you'll need to use the other method (see "Running from a browser"). The command-line run will simply fail.
