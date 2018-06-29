@@ -102,6 +102,8 @@ It can also be useful to collect Network Traces so we can see any network traffi
 
 ### From the browser
 
+**NOTE:** Most browsers don't include WebSocket and Server-Sent Event messages in exported network traces. If you are using those transports, using a tool like Fiddler or TcpDump (described below) might be a better approach.
+
 If you are seeing an issue in the browser, most browser Dev Tools have a Network tab that lets you collect and export traces.
 
 #### Microsoft Edge and Internet Explorer
