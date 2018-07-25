@@ -72,7 +72,9 @@ Once you've configured the verbosity, the logs will be written to the Browser Co
 
 ## .NET client logging
 
-To get logs from the .NET client, you can use the `.ConfigureLogging` method on `HubConnectionBuilder`. This works the same way as the `.ConfigureLogging` method on `WebHostBuilder`. You can configure the same logging providers you use in ASP.NET Core:
+To get logs from the .NET client, you can use the `.ConfigureLogging` method on `HubConnectionBuilder`. This works the same way as the `.ConfigureLogging` method on `WebHostBuilder`. You can configure the same logging providers you use in ASP.NET Core.
+
+In order to enable Console logging, add the `Microsoft.Extensions.Logging.Console` nuget package. Then, use code like the example below to configure the console logger:
 
 ```csharp
 var connection = new HubConnectionBuilder()
@@ -95,6 +97,8 @@ var connection = new HubConnectionBuilder()
     })
     .Build();
 ```
+
+You can use any logging provider supported by the `Microsoft.Extensions.Logging` logging system. See the [Logging in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-2.1#built-in-logging-providers) documentation for more information, including a list of providers and the NuGet packages required to enable them.
 
 ## Network Traces
 
