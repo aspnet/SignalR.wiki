@@ -74,23 +74,68 @@ Once you've configured the verbosity, the logs will be written to the Browser Co
 
 To get logs from the .NET client, you can use the `.ConfigureLogging` method on `HubConnectionBuilder`. This works the same way as the `.ConfigureLogging` method on `WebHostBuilder`. You can configure the same logging providers you use in ASP.NET Core.
 
+### Console logging
+
 In order to enable Console logging, add the `Microsoft.Extensions.Logging.Console` nuget package. Then, use code like the example below to configure the console logger:
 
 ```csharp
 var connection = new HubConnectionBuilder()
     .WithUrl("https://example.com/my/hub/url")
     .ConfigureLogging(logging => {
+        // Log to the Console
         logging.AddConsole();
-
-        // Feel free to use other logging providers, such as Serilog or Seq!
-
-        // Choose one of the below:
 
         // This will set ALL logging to Debug level
         logging.SetMinimumLevel(LogLevel.Debug)
+    })
+    .Build();
+```
 
-        // Alternatively, you can set the default verbosity to something less noisy and
-        // only turn up the SignalR loggers
+### Debug output window logging
+
+You can also configure logs to go to the Output Window in Visual Studio using the `Microsoft.Extensions.Logging.Debug` package, like so:
+
+```csharp
+var connection = new HubConnectionBuilder()
+    .WithUrl("https://example.com/my/hub/url")
+    .ConfigureLogging(logging => {
+        // Log to the Output Window
+        logging.AddDebug();
+
+        // This will set ALL logging to Debug level
+        logging.SetMinimumLevel(LogLevel.Debug)
+    })
+    .Build();
+```
+
+### Other logging providers
+
+You can also use other logging providers such as [Serilog](https://github.com/serilog/serilog-extensions-logging), [Seq](https://github.com/datalust/seq-extensions-logging), [NLog](https://github.com/NLog/NLog.Extensions.Logging), or any other logging system that integrates with `Microsoft.Extensions.Logging`. If you want to integrate your own logging system, you can implement the `ILoggerProvider` interface from `Microsoft.Extensions.Logging` and register it manually using `.AddProvider`:
+
+```csharp
+var connection = new HubConnectionBuilder()
+    .WithUrl("https://example.com/my/hub/url")
+    .ConfigureLogging(logging => {
+        // Log to your custom provider
+        logging.AddProvider(new MyCustomLoggingProvider());
+
+        // This will set ALL logging to Debug level
+        logging.SetMinimumLevel(LogLevel.Debug)
+    })
+    .Build();
+```
+
+### Controlling verbosity
+
+If the debug logs are too verbose, you can set the default minimum level to `Information` and just increase the logging level for SignalR logs:
+
+```csharp
+var connection = new HubConnectionBuilder()
+    .WithUrl("https://example.com/my/hub/url")
+    .ConfigureLogging(logging => {
+        // Register your providers
+
+        // Set the default log level to Information, but to Debug for SignalR-related loggers.
         logging.SetMinimumLevel(LogLevel.Information);
         logging.AddFilter("Microsoft.AspNetCore.SignalR", LogLevel.Debug);
         logging.AddFilter("Microsoft.AspNetCore.Http.Connections", LogLevel.Debug);
@@ -98,7 +143,9 @@ var connection = new HubConnectionBuilder()
     .Build();
 ```
 
-You can use any logging provider supported by the `Microsoft.Extensions.Logging` logging system. See the [Logging in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-2.1#built-in-logging-providers) documentation for more information, including a list of providers and the NuGet packages required to enable them.
+### More info
+
+See the [Logging in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/logging/?view=aspnetcore-2.1#built-in-logging-providers) documentation for more information, including a list of providers and the NuGet packages required to enable them.
 
 ## Network Traces
 
