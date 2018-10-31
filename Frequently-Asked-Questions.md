@@ -39,3 +39,7 @@ connection.onclose(function () {
     start();
 });
 ```
+
+**Can I use `QueryString` or `Form` variables in my Hub routes?**
+
+Reading query string parameters in the hub is not recommended as SignalR is generally not directly tied to a single HTTP request (there are multiple requests going on throughout the connection). However, if it's essential to your scenario and can't be done any other way, you can access the entire HTTP context (including the query string) via `Context.GetHttpContext()` in the Hub.
