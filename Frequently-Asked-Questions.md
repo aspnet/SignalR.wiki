@@ -16,13 +16,13 @@ There are two sets of open-source libraries that make this possible:
     1. [JavaScript](https://aka.ms/signalr-client-javascript)
     1. [.NET](https://aka.ms/signalr-client-dotnet)
 
-1. What is the difference between ASP.NET SignalR and ASP.NET Core SignalR? 
-
-    The best resource to get started understanding the differences between the two is to begin with the [docs](https://docs.microsoft.com/en-us/aspnet/core/signalr/version-differences). 
-
 1. Developers who are using .NET Core on the server side to build custom real-time endpoints use [SignalR Hubs](https://docs.microsoft.com/en-us/aspnet/core/signalr/hubs), which are available as a part of .NET Core (via the [ASP.NET Core NuGet](https://www.nuget.org/packages/Microsoft.AspNetCore.App)). 
 
 1. Developers who simply need the real-time endpoint and who want to use custom client-side code to handle all events coming from the server should use of the [SignalR Azure Service](https://azure.microsoft.com/en-us/services/signalr-service/). 
+
+**What is the difference between ASP.NET SignalR and ASP.NET Core SignalR?**
+
+The best resource to get started understanding the differences between the two is to begin with the [docs](https://docs.microsoft.com/en-us/aspnet/core/signalr/version-differences). 
 
 **Does SignalR Reconnect Automatically?**
 
