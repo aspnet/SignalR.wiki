@@ -18,7 +18,7 @@ There are two sets of open-source libraries that make this possible:
 
 1. What is the difference between ASP.NET SignalR and ASP.NET Core SignalR? 
 
-The best resource to get started understanding the differences between the two is to begin with the [docs](https://docs.microsoft.com/en-us/aspnet/core/signalr/version-differences). 
+    The best resource to get started understanding the differences between the two is to begin with the [docs](https://docs.microsoft.com/en-us/aspnet/core/signalr/version-differences). 
 
 1. Developers who are using .NET Core on the server side to build custom real-time endpoints use [SignalR Hubs](https://docs.microsoft.com/en-us/aspnet/core/signalr/hubs), which are available as a part of .NET Core (via the [ASP.NET Core NuGet](https://www.nuget.org/packages/Microsoft.AspNetCore.App)). 
 
